@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贪吃蛇游戏</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>贪吃蛇游戏</h1>
+        <div class="score-display">
+            <span>得分: <span id="score">0</span></span>
+        </div>
+        <div class="speed-control">
+            <label for="speedSelect">游戏速度:</label>
+            <select id="speedSelect">
+                <option value="300">慢速</option>
+                <option value="150" selected>中速</option>
+                <option value="100">快速</option>
+                <option value="50">极速</option>
+            </select>
+        </div>
+        <canvas id="gameCanvas" width="400" height="400"></canvas>
+        <div class="game-info">
+            <p>使用方向键控制蛇的移动</p>
+            <p>空格键: 暂停/继续 | 回车键: 重新开始</p>
+        </div>
+        <div id="gameOverScreen" class="game-over" style="display: none;">
+            <h2>游戏结束!</h2>
+            <p>最终得分: <span id="finalScore">0</span></p>
+            <button id="restartBtn">重新开始</button>
+        </div>
+    </div>
+
+    <!-- 引入游戏脚本 -->
+    <script src="js/config.js"></script>
+    <script src="js/gameState.js"></script>
+    <script src="js/snake.js"></script>
+    <script src="js/food.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/inputHandler.js"></script>
+    <script src="js/game.js"></script>
+    
+    <script>
+        // 初始化游戏
+        document.addEventListener('DOMContentLoaded', function() {
+            const game = new Game('gameCanvas');
+            game.init();
+            
+            // 设置速度选择事件监听器
+            const speedSelect = document.getElementById('speedSelect');
+            if (speedSelect) {
+                speedSelect.addEventListener('change', function() {
+                    const selectedSpeed = parseInt(this.value);
+                    game.setGameSpeed(selectedSpeed);
+                });
+            }
+            
+            game.start(); // 自动开始游戏
+        });
+    </script>
+</body>
+</html>
